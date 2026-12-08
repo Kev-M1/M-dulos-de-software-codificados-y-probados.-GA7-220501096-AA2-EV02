@@ -1,0 +1,7 @@
+# Copie este archivo como "db.properties" (misma carpeta) y ajuste sus datos.
+# El archivo db.properties NO se sube al repositorio (está en .gitignore).
+# Controlador JDBC (déjelo así para MySQL)
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/tienda_deportiva?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
+db.usuario=root
+db.clave=su_contraseña

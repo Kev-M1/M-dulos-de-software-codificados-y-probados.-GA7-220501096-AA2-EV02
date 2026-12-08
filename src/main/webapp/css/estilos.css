@@ -1,0 +1,145 @@
+/* SportZone - estilos del módulo de gestión de productos.
+   Paleta tomada del prototipo: verde esmeralda (brand) y azul pizarra oscuro (ink). */
+:root {
+  --brand-50: #ecfdf5;
+  --brand-100: #d1fae5;
+  --brand-500: #10b981;
+  --brand-600: #059669;
+  --brand-700: #047857;
+  --brand-900: #064e3b;
+  --ink: #0f172a;
+  --texto: #1e293b;
+  --suave: #64748b;
+  --borde: #e2e8f0;
+  --fondo: #f8fafc;
+  --peligro: #dc2626;
+  --peligro-fondo: #fef2f2;
+  --radio: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--brand-700); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Barra superior ---------- */
+.barra { background: #fff; border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 10; }
+.barra__contenido {
+  max-width: 1100px; margin: 0 auto; padding: 0 1rem; height: 64px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.logo { font-size: 1.4rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.logo span { color: var(--brand-600); }
+.logo:hover { text-decoration: none; }
+.barra__navegacion { display: flex; align-items: center; gap: 1.25rem; font-weight: 500; }
+.barra__navegacion .boton { white-space: nowrap; padding: .45rem .95rem; }
+
+/* ---------- Estructura ---------- */
+.contenedor { width: 100%; max-width: 1100px; margin: 0 auto; padding: 1.75rem 1rem 3rem; flex: 1; }
+.titulo-pagina h1 { margin: 0; font-size: 1.75rem; color: var(--ink); letter-spacing: -0.02em; }
+.titulo-pagina p { margin: .25rem 0 1.25rem; color: var(--suave); }
+
+.pie { text-align: center; padding: 1.25rem 1rem; color: var(--suave); font-size: .875rem; border-top: 1px solid var(--borde); background: #fff; }
+.pie p { margin: 0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block; padding: .55rem 1.1rem; border-radius: 999px; font: inherit; font-weight: 600;
+  border: 1px solid var(--borde); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none;
+}
+.boton:hover { background: var(--brand-50); text-decoration: none; }
+.boton--primario { background: var(--brand-600); border-color: var(--brand-600); color: #fff; }
+.boton--primario:hover { background: var(--brand-700); }
+.boton--secundario { color: var(--suave); }
+.boton--peligro { background: var(--peligro); border-color: var(--peligro); color: #fff; }
+.boton--peligro:hover { background: #b91c1c; }
+.boton:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .enlace:focus-visible {
+  outline: 3px solid var(--brand-500); outline-offset: 2px;
+}
+
+/* ---------- Alertas ---------- */
+.alerta { padding: .85rem 1rem; border-radius: var(--radio); margin-bottom: 1.25rem; border: 1px solid; }
+.alerta ul { margin: .35rem 0 0; padding-left: 1.2rem; }
+.alerta--exito { background: var(--brand-50); border-color: var(--brand-500); color: var(--brand-900); }
+.alerta--error { background: var(--peligro-fondo); border-color: #fca5a5; color: #7f1d1d; }
+
+/* ---------- Búsqueda ---------- */
+.busqueda { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.busqueda input[type="search"] {
+  flex: 1 1 260px; padding: .6rem 1rem; border: 1px solid var(--borde); border-radius: 999px; font: inherit; background: #fff;
+}
+.resumen { color: var(--suave); margin: 0 0 .5rem; }
+.vacio { padding: 2.5rem 1rem; text-align: center; color: var(--suave); background: #fff; border: 1px dashed var(--borde); border-radius: var(--radio); }
+
+/* ---------- Tabla ---------- */
+.tabla-contenedor { overflow-x: auto; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); }
+.tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla th, .tabla td { padding: .7rem .85rem; text-align: left; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.tabla thead th { background: var(--brand-50); color: var(--brand-900); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.tabla tbody tr:last-child td { border-bottom: 0; }
+.tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+.fila-inactiva td { color: var(--suave); background: #f8fafc; }
+.stock-bajo { color: var(--peligro); font-weight: 700; }
+.acciones { display: flex; gap: .85rem; align-items: center; }
+.en-linea { display: inline; margin: 0; }
+.enlace { background: none; border: 0; padding: 0; font: inherit; color: var(--brand-700); cursor: pointer; }
+.enlace:hover { text-decoration: underline; }
+.peligro { color: var(--peligro); }
+
+.etiqueta { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.etiqueta--ok { background: var(--brand-100); color: var(--brand-900); }
+.etiqueta--off { background: #e2e8f0; color: #475569; }
+
+/* ---------- Formulario ---------- */
+.formulario {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.25rem; align-items: start;
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem;
+}
+.campo { display: flex; flex-direction: column; gap: .3rem; }
+.campo--ancho, .formulario__botones { grid-column: 1 / -1; }
+.campo label { font-weight: 600; font-size: .9rem; color: var(--ink); }
+.campo input[type="text"], .campo input[type="number"], .campo select, .campo textarea {
+  padding: .6rem .8rem; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; background: #fff; width: 100%;
+}
+.campo--casilla { flex-direction: row; align-items: center; gap: .6rem; }
+.campo--casilla input { width: 1.1rem; height: 1.1rem; accent-color: var(--brand-600); }
+.formulario__botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+
+/* ---------- Detalle ---------- */
+.detalle {
+  display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.5rem;
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem 1.5rem; margin: 0 0 1.25rem;
+}
+.detalle dt { font-weight: 600; color: var(--suave); }
+.detalle dd { margin: 0; }
+
+@media (max-width: 640px) {
+  .barra__navegacion > a:not(.boton) { display: none; }
+
+  /* La tabla se convierte en tarjetas: cada fila es un producto con sus etiquetas */
+  .tabla thead { display: none; }
+  .tabla, .tabla tbody, .tabla tr { display: block; width: 100%; }
+  .tabla tr { padding: .6rem .9rem; border-bottom: 1px solid var(--borde); }
+  .tabla tbody tr:last-child { border-bottom: 0; }
+  .tabla td { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; border: 0; white-space: normal; text-align: right; }
+  .tabla td::before { content: attr(data-label); font-weight: 600; color: var(--suave); text-align: left; }
+  .tabla td.acciones { flex-wrap: wrap; justify-content: flex-start; padding-top: .5rem; }
+  .tabla td.acciones::before { content: none; }
+
+  .formulario { grid-template-columns: 1fr; }
+  .detalle { grid-template-columns: 1fr; gap: .1rem; }
+  .detalle dd { margin-bottom: .6rem; }
+}

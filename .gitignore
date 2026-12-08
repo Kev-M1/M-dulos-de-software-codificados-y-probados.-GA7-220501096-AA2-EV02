@@ -1,0 +1,18 @@
+# Compilados
+target/
+out/
+bin/
+*.class
+*.war
+
+# Credenciales locales
+src/main/resources/db.properties
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/private/

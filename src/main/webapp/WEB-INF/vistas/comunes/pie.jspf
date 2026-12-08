@@ -1,0 +1,12 @@
+<%-- Pie común, incluido con la directiva estática <%@ include %> en cada página --%>
+<%! private static final String NOMBRE_TIENDA = "SportZone"; %>
+<%
+    // Scriptlet: código Java dentro de la página (aquí solo se calcula el año actual)
+    int anioActual = java.time.Year.now().getValue();
+%>
+</main>
+<footer class="pie">
+  <p><%= NOMBRE_TIENDA %> &middot; Módulo de gestión de productos &middot; <%= anioActual %></p>
+</footer>
+</body>
+</html>
